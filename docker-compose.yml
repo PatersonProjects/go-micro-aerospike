@@ -13,7 +13,7 @@ services:
     volumes:
       - ./aerospike.conf:/etc/aerospike/aerospike.template.conf:ro
     healthcheck:
-      test: ["CMD", "asinfo", "-v", "status"]
+      test: [CMD, asinfo, -v, status]
       interval: 2s
       timeout: 3s
       retries: 30
