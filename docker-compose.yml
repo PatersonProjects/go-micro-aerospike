@@ -1,6 +1,6 @@
 services:
   aerospike:
-    image: aerospike/aerospike-server:8.1.2.4@sha256:65478a14549894cb903783a973f6801c327c12de95c3dd147a92f085df4f9717
+    image: aerospike/aerospike-server:8.1.2.6@sha256:951f971b520a8e5ea1604c84b0282e93c99efe349cd3cd16dd7d6d24c9af51e2
     cap_drop:
       - ALL
     cap_add:

@@ -191,7 +191,7 @@ feature key baked into the image — no entitlement material committed) on
 127.0.0.1:4533. Normal `make test` runs do not require it and skip secured
 tests with an explicit reason.
 
-Verified against Aerospike Community Edition 8.1.2.4 (single node, Docker).
+Verified against Aerospike Community Edition 8.1.2.6 (single node, Docker).
 
 ## License
 
