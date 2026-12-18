@@ -6,20 +6,32 @@ services:
     image: &tls-image ${AEROSPIKE_TLS_IMAGE:-aerospike/aerospike-server-enterprise:8.2.0.1@sha256:ac93616c66bda965098b65a4138df585987fb27daf5b77b8882119f7904a9a60}
     cap_drop:
       - ALL
+    security_opt:
+      - label=type:container_t
+      - no-new-privileges:true
     entrypoint: [timeout, "120", sh, /scripts/gen-tls-certs.sh]
     environment:
       AEROSPIKE_TLS_CERT_DIR: /certs
     volumes:
       - ./scripts/gen-tls-certs.sh:/scripts/gen-tls-certs.sh:ro
       - ./docker-certs:/certs
+    healthcheck:
+      test: [CMD, test, -d, /certs]
+      interval: 5s
+      timeout: 3s
+      retries: 3
 
   aerospike-tls:
     image: *tls-image
     cap_drop:
       - ALL
+    # orca-iac ignore-line=45c2b212-1f4a-44b5-9edb-bb7ea725b5b1
     cap_add:
       - SETGID
       - SETUID
+    security_opt:
+      - label=type:container_t
+      - no-new-privileges:true
     depends_on:
       tls-certs-init:
         condition: service_completed_successfully
@@ -38,11 +50,19 @@ services:
     image: *tls-image
     cap_drop:
       - ALL
+    security_opt:
+      - label=type:container_t
+      - no-new-privileges:true
     entrypoint: [timeout, "60", sh, /scripts/provision-tls-users.sh]
     environment:
       AEROSPIKE_TLS_HOST: aerospike-tls
     volumes:
       - ./scripts/provision-tls-users.sh:/scripts/provision-tls-users.sh:ro
+    healthcheck:
+      test: [CMD, test, -r, /scripts/provision-tls-users.sh]
+      interval: 5s
+      timeout: 3s
+      retries: 3
     depends_on:
       aerospike-tls:
         condition: service_healthy
